@@ -4,10 +4,10 @@ export const money=n=>'Rs. '+Math.round(n).toLocaleString();
 export const line=i=>i.price*i.w/1000*i.q;
 export const wlabel=w=>w>=1000?w/1000+'kg':w+'g';
 import {CATS} from './seed';
-export const DEF={heroTitle:'Pure Spices. Farm-Fresh Daals.\nRoyal Dry Fruits.',heroSub:'Unpolished grains, stone-ground spices, and handpicked nuts—hygienically packed and delivered fresh to your doorstep.',banner:'',deliveryFee:200,freeFrom:2500,categories:CATS.map(name=>({name,image:''}))};
+export const DEF={heroTitle:'Pure Spices. Farm-Fresh Daals.\nRoyal Dry Fruits.',heroSub:'Unpolished grains, stone-ground spices, and handpicked nuts—hygienically packed and delivered fresh to your doorstep.',banner:'',deliveryFee:200,freeFrom:2500,freeOn:true,whatsapp:'',categories:CATS.map(name=>({name,image:''}))};
 export let CFG=DEF;
-export const delivery=s=>s>=CFG.freeFrom||s===0?0:CFG.deliveryFee;
-export const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+export const delivery=s=>s===0?0:(CFG.freeOn&&s>=CFG.freeFrom?0:CFG.deliveryFee);
+export const waLink=t=>`https://wa.me/${(CFG.whatsapp||WA).replace(/\D/g,'')}?text=${encodeURIComponent(t)}`;
 export const orderMsg=o=>`🛒 *New Order ${o.orderNo}*\n👤 ${o.name}\n📞 ${o.phone}\n📍 ${o.address}, ${o.city}${o.map?'\n🗺️ '+o.map:''}\n\n`+o.items.map(i=>`• ${i.name} ${wlabel(i.w)} x${i.q} = ${money(line(i))}`).join('\n')+`\n\nDelivery: ${money(o.delivery)}\n*Total: ${money(o.total)}*\n💳 ${o.payment}`;
 export function StoreProvider({children}){
  const [products,setP]=useState([]),[loading,setL]=useState(true),[cart,setCart]=useState(()=>{try{return JSON.parse(localStorage.cart||'[]')}catch{return[]}});

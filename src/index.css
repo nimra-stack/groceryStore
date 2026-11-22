@@ -29,3 +29,5 @@ h1,h2,h3{@apply font-serif text-brand-dark}
 
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis-stopped{overflow:hidden}
 @media(min-width:1024px){.offer-bg{background-position:67% 70%!important}}
+
+.ring{animation:rg 1.2s ease-in-out infinite;transform-origin:50% 10%}@keyframes rg{0%,50%,100%{transform:rotate(0)}10%,30%{transform:rotate(-14deg)}20%,40%{transform:rotate(14deg)}}
